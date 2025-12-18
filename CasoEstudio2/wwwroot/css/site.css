@@ -1,0 +1,94 @@
+body {
+    background: #f0f8f7;
+    font-family: monospace;
+    padding: 20px;
+}
+
+h1 {
+    color: #0d7a6f;
+    border-color: #0d7a6f;
+    border-width: 2px;
+    border-style: solid;
+    padding: 10px;
+    margin-bottom: 20px;
+}
+
+.bienvenida {
+    color: #0d7a6f;
+    font-size: 1.3em;
+    margin-bottom: 20px;
+    padding: 15px;
+    border: 2px solid #0d7a6f;
+    text-align: center;
+    background: white;
+    font-weight: bold;
+}
+
+.navbar-custom {
+    background: #17a2b8;
+    padding: 15px;
+    border: 2px solid #0d7a6f;
+    margin-bottom: 30px;
+}
+
+.link {
+    color: white;
+    text-decoration: none;
+    padding: 8px 15px;
+    display: inline-block;
+    font-weight: bold;
+}
+
+.link:hover {
+    color: #fff;
+    background: #0d7a6f;
+}
+
+.btn-primary {
+    background: #17a2b8;
+    border: 2px solid #0d7a6f;
+    color: white;
+    font-weight: bold;
+}
+
+.btn-primary:hover {
+    background: #0d7a6f;
+    border: 2px solid #0d7a6f;
+}
+
+.table {
+    background: white;
+}
+
+.table-dark {
+    background: #17a2b8;
+    color: white;
+}
+
+.form-label {
+    font-weight: bold;
+    color: #0d7a6f;
+}
+
+.form-control {
+    border: 2px solid #0d7a6f;
+}
+
+.form-control:focus {
+    border-color: #17a2b8;
+    box-shadow: 0 0 0 0.2rem rgba(23, 162, 184, 0.25);
+}
+
+.alert-success {
+    background: #17a2b8;
+    color: white;
+    border: 2px solid #0d7a6f;
+}
+
+.alert-danger {
+    border: 2px solid #dc3545;
+}
+
+.alert-info {
+    border: 2px solid #17a2b8;
+}

@@ -1,0 +1,44 @@
+@model List<CasoEstudio2.Models.CasasModel>
+
+@{
+    ViewData["Title"] = "Consulta de Casas";
+}
+
+<div class="container mt-4">
+    <h1>Consulta de Casas</h1>
+
+    @if (Model != null && Model.Count > 0)
+    {
+        <div class="table-responsive mt-4">
+            <table class="table table-striped table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Descripcion</th>
+                        <th>Precio</th>
+                        <th>Usuario</th>
+                        <th>Estado</th>
+                        <th>Fecha</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var casa in Model)
+                    {
+                        <tr>
+                            <td>@casa.DescripcionCasa</td>
+                            <td>@casa.PrecioCasa.ToString("N2")</td>
+                            <td>@(casa.UsuarioAlquiler ?? "")</td>
+                            <td>@casa.Estado</td>
+                            <td>@(casa.FechaAlquiler.HasValue ? casa.FechaAlquiler.Value.ToString("dd/MM/yyyy") : "")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info mt-4" role="alert">
+            No hay casas registradas.
+        </div>
+    }
+</div>

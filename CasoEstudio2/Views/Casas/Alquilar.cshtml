@@ -1,0 +1,70 @@
+@model CasoEstudio2.Models.CasasModel
+
+@{
+    ViewData["Title"] = "Alquiler de Casas";
+}
+
+<div class="container mt-4">
+    <h1>Alquiler de Casas</h1>
+
+    @if (ViewData.ModelState.Values.Any(v => v.Errors.Count > 0))
+    {
+        <div class="alert alert-danger" role="alert">
+            <ul class="mb-0">
+                @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    <li>@error.ErrorMessage</li>
+                }
+            </ul>
+        </div>
+    }
+
+    <form asp-action="Alquilar" method="post" class="mt-4">
+        <div class="mb-3">
+            <label asp-for="IdCasa" class="form-label">IdCasa:</label>
+            <select asp-for="IdCasa" class="form-control" id="ddlCasa">
+                <option value="">Seleccione una casa</option>
+                @foreach (var item in ViewBag.Casas)
+                {
+                    <option value="@item.Value">@item.Text</option>
+                }
+            </select>
+            <span asp-validation-for="IdCasa" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="PrecioCasa" class="form-label">PrecioCasa:</label>
+            <input asp-for="PrecioCasa" class="form-control" type="text" id="txtPrecio" readonly />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="UsuarioAlquiler" class="form-label">UsuarioAlquiler:</label>
+            <input asp-for="UsuarioAlquiler" class="form-control" />
+            <span asp-validation-for="UsuarioAlquiler" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <button type="submit" class="btn btn-primary">Alquilar</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        document.getElementById('ddlCasa').addEventListener('change', function() {
+            var idCasa = this.value;
+            if (idCasa) {
+                fetch('/Casas/ObtenerPrecio?IdCasa=' + idCasa)
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data) {
+                            document.getElementById('txtPrecio').value = data.precioCasa.toFixed(2);
+                        }
+                    });
+            } else {
+                document.getElementById('txtPrecio').value = '';
+            }
+        });
+    </script>
+}
